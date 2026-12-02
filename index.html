@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mind the Gap 月台</title>
+<style>
+:root{--bg1:#eef7ff;--bg2:#dcecfb;--card:#fff;--ink:#2f3e4e;--sub:#5f7a92;--brand:#4b9be0;--brand-d:#2f7cc0;--gold:#ffd166;--green:#4fb36e;--green-bg:#e3f6e8;--red:#ef6f6c;--blue:#35b6b4;--line:#cfe0f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:17px}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);background:linear-gradient(var(--bg1),var(--bg2));background-attachment:fixed;
+  font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+:lang(en){font-family:"Nunito","Segoe UI","Helvetica Neue",Arial,sans-serif}
+:lang(zh-Hant){font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+#app{max-width:520px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(24px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+h1{font-size:1.7rem;margin:.3rem 0;text-align:center}
+h2{font-size:1.25rem}
+.sub{text-align:center;color:var(--sub);font-size:.95rem;margin:0 0 .8rem}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 0 var(--line);margin-bottom:12px}
+.big{min-height:56px;width:100%;border-radius:18px;background:var(--brand);color:#fff;font-size:1.15rem;font-weight:800;box-shadow:0 4px 0 var(--brand-d);margin:8px 0}
+.big.alt{background:#fff;color:var(--brand-d);border:3px solid var(--brand);box-shadow:0 4px 0 var(--line)}
+.link{background:none;color:var(--sub);text-decoration:underline;min-height:44px;width:100%;font-size:.95rem}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:.95rem}
+select,input{width:100%;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:6px 12px;background:#f8fbff;font-size:1.05rem}
+.warn{color:var(--red);font-weight:700;min-height:1.4em;font-size:.95rem}
+.hero{font-size:3.6rem;text-align:center;line-height:1.1}
+.top{display:flex;gap:6px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.pill{background:#fff;border-radius:999px;padding:6px 10px;min-height:40px;display:inline-flex;align-items:center;font-weight:800;font-size:.95rem;box-shadow:0 2px 0 var(--line);white-space:nowrap}
+button.pill.out{background:#fff0ef;color:#c9504d;min-width:56px;justify-content:center;min-height:44px}
+.dots{display:flex;gap:5px;justify-content:center;margin-bottom:10px}
+.dot{width:14px;height:14px;border-radius:50%;background:#fff;border:2px solid var(--line)}
+.dot.on{background:var(--gold);border-color:var(--brand)}
+.dot.now{border-color:var(--brand-d);transform:scale(1.25)}
+.bar{height:12px;border-radius:99px;background:#fff;border:2px solid var(--line);margin:0 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--brand)}
+mark.hl{background:linear-gradient(transparent 28%,#ffe55c 28%,#ffe55c 92%,transparent 92%);color:inherit;padding:0 2px;border-radius:3px}
+/* level buttons */
+.lvl{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 0 var(--line);min-height:76px}
+.lvl .ic{font-size:2rem}
+.lvl .tx{flex:1;line-height:1.35}
+.lvl .tx small{color:var(--sub);font-size:.95rem}
+.lvl .bd{background:#e6f2ff;border-radius:999px;padding:4px 10px;font-weight:800;color:var(--brand-d);font-size:.95rem;white-space:nowrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{min-height:56px;border-radius:18px;background:#fff;box-shadow:0 4px 0 var(--line);font-weight:800;font-size:1.05rem}
+/* review */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.tab{flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:999px;background:#fff;font-weight:800;box-shadow:0 2px 0 var(--line)}
+.tab.on{background:var(--brand);color:#fff}
+.rv{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:18px;background:#fff;box-shadow:0 3px 0 var(--line);margin-bottom:10px}
+.rv .w{font-size:1.5rem;font-weight:800;line-height:1.2}
+.rv .zh{color:var(--sub);font-size:1rem;margin-top:2px}
+.rv .fm{font-size:.95rem;color:var(--brand-d);margin-top:2px;font-weight:700}
+.rv .ex{font-size:1rem;margin-top:6px;line-height:1.5;background:#f1f8ff;border-radius:12px;padding:6px 10px}
+.rv .exz{font-size:1rem;color:var(--sub);line-height:1.5;padding:2px 10px 0}
+.sp{flex:0 0 auto;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-size:1.3rem;box-shadow:0 3px 0 #2a9694}
+.sp.sm{width:44px;height:44px;font-size:1.1rem}
+.sp.gold{background:var(--gold);box-shadow:0 3px 0 #e0b04a}
+.sp.org{background:var(--brand);box-shadow:0 3px 0 var(--brand-d)}
+/* matching */
+.q{background:#fff;border-radius:20px;padding:12px 12px 10px;margin-bottom:10px;box-shadow:0 3px 0 var(--line)}
+.q.ok{background:var(--green-bg)}
+.qrow{display:flex;gap:8px;align-items:flex-start}
+.num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem;margin-top:6px}
+.sent{flex:1;font-size:1.25rem;line-height:1.95;word-break:break-word}
+.blank{display:inline-block;min-width:96px;min-height:44px;vertical-align:middle;border:3px dashed var(--brand);border-radius:12px;background:#f6fbff;font-size:1.15rem;font-weight:800;padding:2px 10px;margin:0 2px}
+.blank.sel{background:#e6f2ff;border-style:solid;animation:pulse 1s infinite}
+.blank.done{border:3px solid var(--green);background:#fff;color:#2a2a2a;cursor:default}
+.tools{display:flex;flex-direction:column;gap:6px}
+.zhl{color:var(--sub);font-size:1.02rem;margin:2px 0 0 38px;line-height:1.55}
+.q.ok .zhl{color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0 38px}
+.tag{background:#e6f2ff;border-radius:999px;padding:3px 10px;font-size:.95rem;font-weight:700;color:var(--brand-d)}
+.tray{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg2) 14px);padding:14px 0 calc(6px + env(safe-area-inset-bottom));margin-top:6px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{min-height:56px;border-radius:16px;background:#fff;border:3px solid var(--brand);font-size:1.25rem;font-weight:800;box-shadow:0 3px 0 var(--line);padding:4px 8px}
+.chip.sel{background:var(--brand);color:#fff}
+.chip.used{opacity:.3;pointer-events:none}
+.chip.glow{animation:glow .7s infinite alternate}
+.shake{animation:shake .4s}
+/* reorder */
+.ans{min-height:100px;border:3px dashed var(--brand);border-radius:18px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#f6fbff;align-content:flex-start;margin-bottom:12px}
+.ans.ok{border-style:solid;border-color:var(--green);background:var(--green-bg)}
+.ans .ph{color:var(--sub);font-size:.98rem;align-self:center;width:100%;text-align:center}
+.ck{min-height:48px;padding:6px 12px;border-radius:14px;font-size:1.12rem;font-weight:800;background:#fff;border:3px solid var(--brand);box-shadow:0 3px 0 var(--line);text-align:left;line-height:1.3}
+.ck.in{background:#e6f2ff}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+/* listening */
+.opt{display:block;width:100%;min-height:58px;border-radius:16px;background:#fff;border:3px solid var(--brand);font-size:1.3rem;font-weight:800;box-shadow:0 3px 0 var(--line);margin-bottom:10px;padding:6px 10px}
+.opt.bad{background:#ffe3e2;border-color:var(--red);color:#b24340;opacity:.7;pointer-events:none}
+.opt.good{background:var(--green-bg);border-color:var(--green)}
+.bigsp{width:84px;height:84px;font-size:2.4rem}
+.fb{font-size:1.2rem;font-weight:800;text-align:center;margin:6px 0}
+/* overlays */
+.ov{position:fixed;inset:0;background:rgba(74,59,50,.55);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.ov .box{background:#fff;border-radius:26px;padding:22px 18px;max-width:380px;width:100%;text-align:center;animation:pop .35s}
+.ov .an{font-size:5rem;animation:bounce .8s infinite alternate}
+.stars{font-size:2rem;letter-spacing:4px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:var(--green);color:#fff;font-weight:800;padding:8px 18px;border-radius:999px;z-index:8;animation:pop .3s;font-size:1.1rem}
+/* sheet */
+.sheet{background:#fff;border:4px solid var(--brand);border-radius:24px;padding:16px;margin-bottom:12px}
+.score{font-size:3.6rem;font-weight:900;color:var(--brand-d);text-align:center;line-height:1.1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:1rem;margin:8px 0}
+.kv b{color:var(--sub)}
+.gr{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--line);font-size:.98rem}
+.code{text-align:center;font-weight:800;letter-spacing:3px;color:var(--sub);margin-top:8px}
+.cx{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.cxc{background:#f1f8ff;border-radius:16px;padding:8px 4px;text-align:center;min-height:100px;border:2px solid var(--line);width:100%}
+.cxc.lock{opacity:.55;background:#e7eef5}
+.cxc .e{font-size:2.2rem;line-height:1.2}
+.cxc .n{font-weight:800;font-size:.98rem}
+.cxc .z{color:var(--sub);font-size:.95rem}
+.lrow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.lrow .p{font-size:1.5rem;font-weight:900;color:var(--brand-d)}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(75,155,224,.35)}}
+@keyframes glow{from{box-shadow:0 0 0 0 rgba(255,209,102,.9)}to{box-shadow:0 0 0 8px rgba(255,209,102,0);background:#fff3b8}}
+@keyframes shake{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes bounce{to{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ================= 資料區(換教材只改這裡) ================= */
+const TITLE = "Mind the Gap 月台";
+const LEVELS = {
+  listen: {name:"關卡一 聽音選字", icon:"🎧", max:60, desc:"20 題 · 聽單字,選中文或選英文"},
+  reorder:{name:"關卡二 句子重組", icon:"🔀", max:30, desc:"10 題 · 聽句子、看中文,排出正確語塊"},
+  match:  {name:"關卡三 配合題",   icon:"🧩", max:0,  desc:"依詞性分類,一次練一類,收集交通工具"}
+};
+const LEVEL_ORDER = ["listen","reorder","match"];
+// 圖鑑:g0–g7 是配合題各組,plane/heli 是另外兩關完成獎勵
+const ANIMALS = [
+  {id:"g0",e:"🚇",n:"subway",zh:"地鐵",how:"配合題・動詞①"},
+  {id:"g1",e:"🚆",n:"train",zh:"火車",how:"配合題・動詞②"},
+  {id:"g2",e:"🚌",n:"bus",zh:"公車",how:"配合題・名詞①"},
+  {id:"g3",e:"🚕",n:"taxi",zh:"計程車",how:"配合題・名詞②"},
+  {id:"g4",e:"🚲",n:"bicycle",zh:"腳踏車",how:"配合題・形容詞副詞①"},
+  {id:"g5",e:"🚋",n:"tram",zh:"電車",how:"配合題・形容詞副詞②"},
+  {id:"g6",e:"🛵",n:"scooter",zh:"機車",how:"配合題・片語①"},
+  {id:"g7",e:"⛴️",n:"ferry",zh:"渡輪",how:"配合題・片語②"},
+  {id:"plane",e:"✈️",n:"airplane",zh:"飛機",how:"完成句子重組"},
+  {id:"heli",e:"🚁",n:"helicopter",zh:"直升機",how:"完成聽音選字"}
+];
+// 配合題的類別與分組(數字是題號);sc=鷹架:always 中文常駐,button 按提示才出現;an=答對整組收集的交通工具
+const CATS = {
+  v:{name:"動詞",       icon:"🏃", groups:[{qs:[3,4,7,15],  sc:"always",an:"g0"},{qs:[11,16,18,20],sc:"button",an:"g1"}]},
+  n:{name:"名詞",       icon:"📦", groups:[{qs:[1,2,5,6],   sc:"always",an:"g2"},{qs:[8,17,19,22], sc:"button",an:"g3"}]},
+  a:{name:"形容詞・副詞",icon:"🌈", groups:[{qs:[10,9,13,12],sc:"always",an:"g4"},{qs:[14,21,23,24],sc:"button",an:"g5"}]},
+  p:{name:"片語",       icon:"💬", groups:[{qs:[26,30,28],  sc:"always",an:"g6"},{qs:[25,27,29],   sc:"button",an:"g7"}]}
+};
+// n題號 s句子(___為空格) a答案 alt另可接受 zh中文 hi中文要塗螢光筆的部分 pos詞性提示 rid複習卡
+const QS = [
+ {n:1, s:"While the man was trying to ride through a tight ___ between the cars, he fell off and was seriously injured.",a:"gap",zh:"那個男人試著從車子之間狹窄的縫隙騎過去時,摔了下來,受了重傷。",hi:"縫隙",pos:"名詞",rid:"n_gap"},
+ {n:2, s:"Our school principal made an ___ that students would no longer have to wear uniforms.",a:"announcement",zh:"我們校長發布了一項公告:學生以後不必再穿制服。",hi:"發布了一項公告",pos:"名詞",rid:"n_announcement"},
+ {n:3, s:"The coach ___ that the soccer game was canceled because of the rain.",a:"announced",zh:"教練宣布足球比賽因為下雨取消了。",hi:"宣布",pos:"動詞(過去式)",rid:"v_announce"},
+ {n:4, s:"The ringing of the church bell on Christmas Day ___ throughout the village.",a:"echoed",zh:"聖誕節那天教堂的鐘聲在整個村莊裡迴響。",hi:"迴響",pos:"動詞(過去式)",rid:"v_echo"},
+ {n:5, s:"It was fun for the children to hear the loud ___ of their voices after they spoke into the microphone.",a:"echo",zh:"孩子們對著麥克風說話後,聽到自己聲音的大回音覺得很好玩。",hi:"回音",pos:"名詞",rid:"n_echo"},
+ {n:6, s:"The pilot asked the ___ to fasten their seat belts because the plane was ready to land.",a:"passengers",zh:"機長請乘客繫好安全帶,因為飛機準備降落了。",hi:"乘客",pos:"名詞(複數)",rid:"n_passenger"},
+ {n:7, s:"Everyone ___ to the playground when the school bell rang.",a:"rushed",zh:"學校鐘聲一響,大家都衝到操場。",hi:"衝到",pos:"動詞(過去式)",rid:"v_rush"},
+ {n:8, s:"Jasmine woke up late, so she went to school in a ___ without eating breakfast.",a:"rush",zh:"茉莉很晚才醒,所以她匆匆忙忙去上學,沒吃早餐。",hi:"匆匆忙忙",pos:"名詞",rid:"n_rush"},
+ {n:9, s:"Several models ___ displayed the latest winter styles during the fashion show.",a:"elegantly",zh:"幾位模特兒在時裝秀中優雅地展示最新的冬季款式。",hi:"優雅地",pos:"副詞",rid:"a_elegantly"},
+ {n:10,s:"The queen's ___ manner has made her popular on social media.",a:"elegant",zh:"女王優雅的舉止讓她在社群媒體上很受歡迎。",hi:"優雅的",pos:"形容詞",rid:"a_elegant"},
+ {n:11,s:"The kids quietly drew pictures so that they would not ___ other passengers on the train.",a:"bother",zh:"孩子們安靜地畫畫,這樣就不會打擾火車上的其他乘客。",hi:"打擾",pos:"動詞(原形)",rid:"v_bother"},
+ {n:12,s:"You may think the twins look exactly the same, but in fact, the younger sister is ___ shorter.",a:"slightly",zh:"你可能覺得雙胞胎長得一模一樣,但事實上妹妹稍微矮一點。",hi:"稍微",pos:"副詞",rid:"a_slightly"},
+ {n:13,s:"Ms. Lin became extremely ___ when she heard the bad news.",a:"emotional",zh:"林小姐聽到壞消息時變得非常激動。",hi:"激動",pos:"形容詞",rid:"a_emotional"},
+ {n:14,s:"David's ___ job was as a computer engineer, but now he is a lawyer.",a:"previous",zh:"大衛先前的工作是電腦工程師,但現在他是律師。",hi:"先前的",pos:"形容詞",rid:"a_previous"},
+ {n:15,s:"Our guide ___ us about the dangers of hiking in the mountains after dark.",a:"warned",zh:"我們的導遊警告我們天黑後在山裡健行的危險。",hi:"警告",pos:"動詞(過去式)",rid:"v_warn"},
+ {n:16,s:"Mom likes ___ sugar with honey to make desserts healthier.",a:"replacing",zh:"媽媽喜歡用蜂蜜取代糖,讓甜點更健康。",hi:"取代",pos:"動詞(-ing)",rid:"v_replace"},
+ {n:17,s:"Japan's railway ___ are well-organized, so tourists can travel easily.",a:"systems",zh:"日本的鐵路系統很有條理,所以觀光客可以輕鬆旅行。",hi:"系統",pos:"名詞(複數)",rid:"n_system"},
+ {n:18,s:"The magician made the rabbit ___ right in front of the audience.",a:"disappear",zh:"魔術師在觀眾面前讓兔子消失了。",hi:"消失",pos:"動詞(原形)",rid:"v_disappear"},
+ {n:19,s:"James used to be my childhood playmate, so it's no ___ that he looked so familiar.",a:"wonder",zh:"詹姆士以前是我小時候的玩伴,難怪他看起來那麼眼熟。",hi:"難怪",pos:"名詞",rid:"n_wonder"},
+ {n:20,s:"I ___ if electric cars will completely replace gas-powered cars someday.",a:"wonder",zh:"我想知道電動車有一天會不會完全取代汽油車。",hi:"想知道",pos:"動詞(原形)",rid:"v_wonder"},
+ {n:21,s:"Using a ___ whiteboard in the classroom makes teaching and learning more fun.",a:"digital",zh:"在教室使用數位白板讓教學和學習更有趣。",hi:"數位",pos:"形容詞",rid:"a_digital"},
+ {n:22,s:"Jason Wu expressed his ___ to his parents for helping him achieve his dream.",a:"gratitude",zh:"吳傑森向他的父母表達感激,謝謝他們幫助他實現夢想。",hi:"感激",pos:"名詞",rid:"n_gratitude"},
+ {n:23,s:"Stop complaining about your life. You should be ___ for all you have.",a:"grateful",zh:"別再抱怨你的生活了。你應該對你擁有的一切心存感激。",hi:"心存感激",pos:"形容詞",rid:"a_grateful"},
+ {n:24,s:"Living with my grandparents in the countryside is my most wonderful and ___ childhood memory.",a:"precious",zh:"和祖父母住在鄉下是我最美好、最珍貴的童年回憶。",hi:"珍貴",pos:"形容詞",rid:"a_precious"},
+ {n:25,s:"Doris found a stray dog ___ at her on the sidewalk, so she decided to take it home.",a:"looking up",zh:"朵莉絲在人行道上發現一隻流浪狗抬頭看著她,所以她決定把牠帶回家。",hi:"抬頭看著",pos:"片語(-ing)",rid:"p_lookup"},
+ {n:26,s:"Before you ___ the bus, make sure you have your umbrella with you.",a:"get off",zh:"下公車之前,要確認你有帶著雨傘。",hi:"下公車",pos:"片語",rid:"p_getoff"},
+ {n:27,s:"Before I ___ Taipei by train, I had told my uncle the arrival time because he promised to pick me up at the station.",a:"made my way to",zh:"在我搭火車前往台北之前,我先告訴叔叔抵達時間,因為他答應要到車站接我。",hi:"前往",pos:"片語(過去式)",rid:"p_makeway"},
+ {n:28,s:"The construction of this new tunnel has taken a long time, and it will probably ___ until next year.",a:"go on",zh:"這條新隧道的工程已經花了很長的時間,而且可能會持續到明年。",hi:"持續",pos:"片語",rid:"p_goon"},
+ {n:29,s:"Even after 20 years, Nancy still hasn't ___ the death of her husband.",a:"gotten over",zh:"即使過了 20 年,南西仍然沒有走出丈夫過世的傷痛。",hi:"走出",pos:"片語(過去分詞)",rid:"p_getover"},
+ {n:30,s:"After the passengers heard the boarding announcement, they began ___ the plane one after another.",a:"getting on",zh:"乘客聽到登機廣播後,一個接一個開始上飛機。",hi:"上飛機",pos:"片語(-ing)",rid:"p_geton"}
+];
+// 句子重組用的語塊(照正確順序;顯示時會打亂)
+const CHUNKS = {
+ 1:["While the man was trying","to ride through a tight gap","between the cars,","he fell off","and was seriously injured."],
+ 2:["Our school principal","made an announcement","that students would no longer","have to wear uniforms."],
+ 3:["The coach announced","that the soccer game was canceled","because of the rain."],
+ 4:["The ringing of the church bell","on Christmas Day","echoed","throughout the village."],
+ 5:["It was fun","for the children","to hear the loud echo of their voices","after they spoke","into the microphone."],
+ 6:["The pilot asked the passengers","to fasten their seat belts","because the plane","was ready to land."],
+ 7:["Everyone rushed","to the playground","when the school bell rang."],
+ 8:["Jasmine woke up late,","so she went to school","in a rush","without eating breakfast."],
+ 9:["Several models","elegantly displayed","the latest winter styles","during the fashion show."],
+ 10:["The queen's elegant manner","has made her popular","on social media."],
+ 11:["The kids quietly drew pictures","so that they would not","bother other passengers","on the train."],
+ 12:["You may think","the twins look exactly the same,","but in fact,","the younger sister","is slightly shorter."],
+ 13:["Ms. Lin became extremely emotional","when she heard","the bad news."],
+ 14:["David's previous job","was as a computer engineer,","but now","he is a lawyer."],
+ 15:["Our guide warned us","about the dangers of hiking","in the mountains","after dark."],
+ 16:["Mom likes replacing sugar","with honey","to make desserts healthier."],
+ 17:["Japan's railway systems","are well-organized,","so tourists","can travel easily."],
+ 18:["The magician made the rabbit","disappear","right in front of the audience."],
+ 19:["James used to be","my childhood playmate,","so it's no wonder","that he looked so familiar."],
+ 20:["I wonder","if electric cars","will completely replace","gas-powered cars someday."],
+ 21:["Using a digital whiteboard","in the classroom","makes teaching and learning","more fun."],
+ 22:["Jason Wu","expressed his gratitude","to his parents","for helping him","achieve his dream."],
+ 23:["Stop complaining about your life.","You should be grateful","for all you have."],
+ 24:["Living with my grandparents","in the countryside","is my most wonderful","and precious","childhood memory."],
+ 25:["Doris found a stray dog","looking up","at her on the sidewalk,","so she decided","to take it home."],
+ 26:["Before you get off the bus,","make sure","you have your umbrella","with you."],
+ 27:["Before I made my way to Taipei by train,","I had told my uncle","the arrival time","because he promised","to pick me up at the station."],
+ 28:["The construction of this new tunnel","has taken a long time,","and it will probably","go on","until next year."],
+ 29:["Even after 20 years,","Nancy still hasn't gotten over","the death","of her husband."],
+ 30:["After the passengers heard","the boarding announcement,","they began getting on","the plane","one after another."]
+};
+// 複習卡:id 開頭字母決定分頁 v動詞 n名詞 a形容詞/副詞 p片語
+const REVIEW = [
+ {id:"v_announce",en:"announce",zh:"宣布、公布",forms:["announce","announced","announcing"]},
+ {id:"v_bother",en:"bother",zh:"打擾、麻煩",forms:["bother","bothered"]},
+ {id:"v_disappear",en:"disappear",zh:"消失",forms:["disappear","disappeared"]},
+ {id:"v_echo",en:"echo",zh:"迴響、發出回聲",forms:["echo","echoed"]},
+ {id:"v_replace",en:"replace",zh:"取代、替換",forms:["replace","replaced","replacing"]},
+ {id:"v_rush",en:"rush",zh:"衝、急著去",forms:["rush","rushed"]},
+ {id:"v_warn",en:"warn",zh:"警告",forms:["warn","warned"]},
+ {id:"v_wonder",en:"wonder",zh:"想知道",forms:["wonder","wondered"]},
+ {id:"n_announcement",en:"announcement",zh:"公告、廣播",forms:["announcement","announcements"]},
+ {id:"n_echo",en:"echo",zh:"回音",forms:["echo","echoes"]},
+ {id:"n_gap",en:"gap",zh:"縫隙、空隙、差距",forms:["gap","gaps"]},
+ {id:"n_gratitude",en:"gratitude",zh:"感激",forms:[]},
+ {id:"n_passenger",en:"passenger",zh:"乘客",forms:["passenger","passengers"]},
+ {id:"n_rush",en:"rush",zh:"匆忙、倉促",forms:[]},
+ {id:"n_system",en:"system",zh:"系統、制度",forms:["system","systems"]},
+ {id:"n_wonder",en:"wonder",zh:"驚奇、奇蹟(no wonder = 難怪)",forms:[]},
+ {id:"a_digital",en:"digital",zh:"數位的",forms:[]},
+ {id:"a_elegant",en:"elegant",zh:"優雅的",forms:[]},
+ {id:"a_elegantly",en:"elegantly",zh:"優雅地",forms:[]},
+ {id:"a_emotional",en:"emotional",zh:"情緒的、激動的",forms:[]},
+ {id:"a_grateful",en:"grateful",zh:"感激的",forms:[]},
+ {id:"a_precious",en:"precious",zh:"珍貴的",forms:[]},
+ {id:"a_previous",en:"previous",zh:"先前的",forms:[]},
+ {id:"a_slightly",en:"slightly",zh:"稍微、輕微地",forms:[]},
+ {id:"p_geton",en:"get on",zh:"上(車、船、飛機)",forms:["get on","getting on"]},
+ {id:"p_getoff",en:"get off",zh:"下(車、船、飛機)",forms:["get off","getting off"]},
+ {id:"p_getover",en:"get over",zh:"克服、從…中恢復",forms:["get over","got over","gotten over"]},
+ {id:"p_goon",en:"go on",zh:"繼續、持續",forms:["go on","goes on","went on"]},
+ {id:"p_lookup",en:"look up",zh:"抬頭看、查閱",forms:["look up","looked up","looking up"]},
+ {id:"p_makeway",en:"make my way to",zh:"前往",forms:["make my way to","made my way to"]}
+];
+const TABS = [["v","動詞"],["n","名詞"],["a","形容詞・副詞"],["p","片語"]];
+const IDLE_MS = 45000;     // 超過這個時間沒操作就暫停計時
+const REORDER_N = 10, LISTEN_N = 20;
+
+/* ================= 工具 ================= */
+const $app = document.getElementById("app");
+const en = t => '<span lang="en">' + t + '</span>';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const sum = a => a.reduce((x,y)=>x+y,0);
+const mmss = s => { s=Math.floor(s); return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"); };
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+};
+function hash(str){ let h=5381; for(const c of str){ h=((h<<5)+h+c.charCodeAt(0))>>>0; } return h.toString(36).toUpperCase().slice(-4).padStart(4,"0"); }
+function stampOf(d){ const p=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}/${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+const zhHtml = (q, mark) => { const z = esc(q.zh); return mark ? z.replace(esc(q.hi), '<mark class="hl">'+esc(q.hi)+'</mark>') : z; };
+const qOf = n => QS.find(q=>q.n===n);
+const aniOf = id => ANIMALS.find(a=>a.id===id);
+const roundQs = () => S.groups.flatMap(g=>g.qs);
+const groupQs = gi => S.groups[gi].qs;
+// 每題得分:3 分起,答錯、提示各扣 1,最低 1;聽音關連錯 3 次(自動揭曉)給 0;沒做給 0
+const ptsOf = st => !st.solved ? 0 : (st.auto ? 0 : Math.max(1, 3 - st.wrong - st.hints));
+
+/* ================= 聲音 ================= */
+let voice = null;
+function pickVoice(){
+  if(!("speechSynthesis" in window)) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v=>/en[-_]US/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, rate){
+  if(!("speechSynthesis" in window)) return;
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; u.rate = rate || 0.85;
+    if(voice) u.voice = voice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+let ac = null;
+function beep(ok){
+  try{
+    ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+    const notes = ok ? [660,880] : [220,180];
+    notes.forEach((f,i)=>{
+      const o = ac.createOscillator(), g = ac.createGain();
+      o.type = ok ? "triangle" : "square"; o.frequency.value = f;
+      g.gain.value = 0.08; o.connect(g); g.connect(ac.destination);
+      const t = ac.currentTime + i*0.12; o.start(t); o.stop(t+0.11);
+    });
+  }catch(e){}
+}
+const CHEER = ["Nice!","Great!","Good job!","Awesome!","Well done!","Super!"];
+
+/* ================= 狀態與存檔 ================= */
+const S = {
+  screen:"home", player:{cls:"",no:"",name:""}, msg:"", tab:"v",
+  run:null, confirm:false, resultKey:null,
+  cat:null, groups:[], sc:{}, gi:0, grp:null, selOpt:null, selQ:null, shake:null, groupDone:false, toast:"", stat:{},
+  ro:null, li:null
+};
+let D = {results:{}, codex:[]};
+const hasPlayer = () => S.player.cls && S.player.no && S.player.name;
+const pkey = () => "b3l5_data|" + [S.player.cls,S.player.no,S.player.name].join("|");
+function loadData(){
+  D = {results:{}, codex:[]};
+  try{ const j = JSON.parse(store.get(pkey())||"null"); if(j) D = Object.assign(D,j); }catch(e){}
+}
+function saveData(){ store.set(pkey(), JSON.stringify(D)); }
+function unlock(id){ if(!D.codex.includes(id)){ D.codex.push(id); saveData(); } }
+try{ const p = JSON.parse(store.get("b3l5_player")||store.get("shelter_player")||"null"); if(p){ S.player = Object.assign(S.player,p); if(hasPlayer()) loadData(); } }catch(e){}
+
+let lastAct = Date.now();
+["pointerdown","keydown","touchstart","scroll"].forEach(ev=>window.addEventListener(ev,()=>{lastAct=Date.now();},{passive:true}));
+
+/* ================= 計時(畫面開著且 45 秒內有操作才累計;各關獨立) ================= */
+setInterval(()=>{
+  const r=S.run;
+  if(!r || r.over || S.confirm || document.hidden) return;
+  if(!["quiz","reorder","listen"].includes(S.screen)) return;
+  if(S.screen==="quiz" && S.groupDone) return;
+  if(Date.now()-lastAct > IDLE_MS) return;
+  r.sec += 0.5;
+  if(r.level==="match") r.groupSec[S.gi] += 0.5;
+  const el = document.getElementById("timer"); if(el) el.textContent = "⏱ " + mmss(r.sec);
+}, 500);
+
+/* ================= 共用元件 ================= */
+function remaining(){
+  const L=S.run.level;
+  if(L==="match") return roundQs().filter(q=>!S.stat[q.n].solved).length;
+  if(L==="reorder") return S.ro.items.filter(i=>!i.solved).length;
+  return S.li.items.filter(i=>!i.solved).length;
+}
+function curScore(){
+  const L=S.run.level;
+  if(L==="match") return sum(roundQs().map(q=>ptsOf(S.stat[q.n])));
+  if(L==="reorder") return sum(S.ro.items.map(ptsOf));
+  return sum(S.li.items.map(ptsOf));
+}
+function topBar(left){
+  return `<div class="top">
+    <span class="pill">${left}</span>
+    <span class="pill" id="timer">⏱ ${mmss(S.run.sec)}</span>
+    <span class="pill">⭐ ${curScore()}</span>
+    <button class="pill out" data-act="submit">交卷</button>
+  </div>`;
+}
+function confirmOv(){
+  const left = remaining();
+  return `<div class="ov"><div class="box">
+    <h2 style="margin:.2rem 0">要交卷嗎?</h2>
+    <p>${left>0?`還有 <b>${left}</b> 題沒完成,沒做的題目會算 0 分。`:"全部都完成了,可以交卷囉!"}</p>
+    <button class="big" data-act="doSubmit">交卷看成績</button>
+    <button class="big alt" data-act="cancelSubmit">繼續作答</button>
+  </div></div>`;
+}
+function codexHtml(){
+  return `<div class="cx">${ANIMALS.map(a=>{
+    const got = D.codex.includes(a.id);
+    return got
+      ? `<button class="cxc" data-act="sayWord" data-v="${a.n}"><div class="e">${a.e}</div><div class="n" lang="en">${a.n}</div><div class="z">${a.zh}</div></button>`
+      : `<div class="cxc lock"><div class="e">🔒</div><div class="n">???</div><div class="z">${a.how}</div></div>`;
+  }).join("")}</div>`;
+}
+const resultKeys = () => ["listen","reorder",...Object.keys(CATS).map(c=>"match_"+c)];
+const titleOf = k => k.startsWith("match_") ? `${LEVELS.match.name}・${CATS[k.slice(6)].name}` : LEVELS[k].name;
+const iconOf = k => k.startsWith("match_") ? CATS[k.slice(6)].icon : LEVELS[k].icon;
+
+/* ================= 畫面分派 ================= */
+function render(){
+  ({home:renderHome, review:renderReview, cats:renderCats, quiz:renderQuiz, reorder:renderReorder,
+    listen:renderListen, result:renderResult, card:renderCard, codex:renderCodex})[S.screen]();
+}
+
+/* ---------- 首頁 ---------- */
+function renderHome(){
+  const p = S.player, R = D.results;
+  const lv = k => {
+    let bd;
+    if(k==="match"){ const n=Object.keys(CATS).filter(c=>R["match_"+c]).length; bd = n?`${n}/${Object.keys(CATS).length} 類`:"未挑戰"; }
+    else bd = R[k]?R[k].pct+" 分":"未挑戰";
+    return `<button class="lvl" data-act="go" data-v="${k}"><span class="ic">${LEVELS[k].icon}</span>
+      <span class="tx"><b>${LEVELS[k].name}</b><br><small>${LEVELS[k].desc}</small></span>
+      <span class="bd">${bd}</span></button>`;
+  };
+  $app.innerHTML = `
+  <div class="hero">🚇</div>
+  <h1>${en("Mind the Gap")}</h1>
+  <p class="sub">三個關卡,各自計分,答對就能收集交通工具</p>
+  <button class="lvl" style="background:#e6f2ff" data-act="toReview"><span class="ic">📖</span>
+    <span class="tx"><b>複習區</b><br><small>單字、變化、例句,隨時可以看</small></span></button>
+  <div class="card">
+    <label>科別 / 班級</label>
+    <input id="f_cls" maxlength="12" list="cls_list" value="${esc(p.cls)}" placeholder="例如 電子科">
+    <datalist id="cls_list"><option value="電子科"><option value="輪機科"></datalist>
+    <label>座號</label>
+    <input id="f_no" inputmode="numeric" maxlength="3" value="${esc(p.no)}" placeholder="例如 12">
+    <label>姓名或綽號</label>
+    <input id="f_name" maxlength="12" value="${esc(p.name)}" placeholder="請輸入姓名">
+    <div class="warn">${esc(S.msg)}</div>
+  </div>
+  ${LEVEL_ORDER.map(lv).join("")}
+  <div class="row2">
+    <button class="mini" data-act="toCard">📋 成績單</button>
+    <button class="mini" data-act="toCodex">🚉 圖鑑 ${D.codex.length}/${ANIMALS.length}</button>
+  </div>
+  <p class="sub" style="margin-top:12px">成績會存在這支手機,要交給老師時請到「成績單」截圖。</p>`;
+}
+function readPlayer(){
+  const c=document.getElementById("f_cls"), n=document.getElementById("f_no"), m=document.getElementById("f_name");
+  if(c) S.player = {cls:c.value, no:n.value.trim(), name:m.value.trim()};
+}
+function checkPlayer(){
+  if(!hasPlayer()){ S.msg="請先選班級、填座號和姓名喔"; S.screen="home"; renderHome(); return false; }
+  store.set("b3l5_player", JSON.stringify(S.player)); S.msg=""; loadData(); return true;
+}
+
+/* ---------- 複習區(獨立,不用登記) ---------- */
+function exampleFor(id){
+  const q = QS.find(x=>x.rid===id);
+  if(!q) return null;
+  return {filled:q.s.replace("___",q.a), html:esc(q.s).replace("___","<mark class=\"hl\">"+esc(q.a)+"</mark>"), zh:zhHtml(q,true)};
+}
+function renderReview(){
+  const list = REVIEW.filter(r=>r.id[0]===S.tab);
+  $app.innerHTML = `
+  <h1>📖 複習區</h1>
+  <p class="sub">先點 🔊 聽一聽,黃色螢光筆是重點!</p>
+  <div class="tabs">${TABS.map(t=>`<button class="tab ${S.tab===t[0]?"on":""}" data-act="tab" data-v="${t[0]}">${t[1]}</button>`).join("")}</div>
+  ${list.map(r=>{
+    const ex = exampleFor(r.id);
+    return `<div class="rv">
+      <div style="flex:1">
+        <div class="w" lang="en">${esc(r.en)}</div>
+        <div class="zh">${esc(r.zh)}</div>
+        ${r.forms.length?`<div class="fm" lang="en">${r.forms.map(esc).join(" → ")}</div>`:""}
+        ${ex?`<div class="ex" lang="en">${ex.html}</div><div class="exz">${ex.zh}</div>`:""}
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="sp" data-act="sayWord" data-v="${esc(r.en)}" aria-label="聽單字">🔊</button>
+        ${ex?`<button class="sp sm org" data-act="sayEx" data-v="${esc(ex.filled)}" aria-label="聽句子">🗣</button>`:""}
+      </div>
+    </div>`;}).join("")}
+  <button class="big" data-act="home">回首頁</button>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- 關卡三:配合題(依詞性分類) ---------- */
+function renderCats(){
+  const R = D.results;
+  $app.innerHTML = `
+  <h1>🧩 配合題</h1>
+  <p class="sub">選一類來練,每一類各自計分</p>
+  ${Object.keys(CATS).map(c=>{
+    const C=CATS[c], n=sum(C.groups.map(g=>g.qs.length)), r=R["match_"+c];
+    return `<button class="lvl" data-act="startMatch" data-v="${c}"><span class="ic">${C.icon}</span>
+      <span class="tx"><b>${C.name}</b><br><small>${n} 題 · ${C.groups.length} 組</small></span>
+      <span class="bd">${r?r.pct+" 分":"未挑戰"}</span></button>`;
+  }).join("")}
+  <button class="link" data-act="toReview">先去複習區</button>
+  <button class="link" data-act="home">回首頁</button>`;
+}
+function startMatch(cat){
+  S.cat = cat;
+  S.groups = CATS[cat].groups.map(g=>({qs:g.qs.map(qOf), scaffold:g.sc, animal:g.an}));
+  S.stat = {}; roundQs().forEach(q=>{ S.stat[q.n]={wrong:0,hints:0,solved:false}; });
+  S.sc = {}; S.groups.forEach(g=>g.qs.forEach(q=>{ S.sc[q.n]=g.scaffold; }));
+  S.run = {level:"match", sec:0, groupSec:S.groups.map(()=>0), over:false};
+  S.confirm = false; enterGroup(0); S.screen = "quiz"; render(); window.scrollTo(0,0);
+}
+function enterGroup(gi){
+  S.gi = gi; S.groupDone = false; S.selOpt = null; S.selQ = null;
+  const opts = shuffle(groupQs(gi).map(q=>q.a)).map((t,i)=>({id:i,t,used:false}));
+  S.grp = {opts, solved:{}};
+}
+function stepsFor(q){ return S.sc[q.n]==="button" ? ["zh","posletter","glow"] : ["pos","letter","glow"]; }
+function zhVisible(q){
+  const st=S.stat[q.n], sc=S.sc[q.n];
+  return st.solved || sc==="always" || (sc==="button" && st.hints>=1);
+}
+function hintTags(q){
+  const st=S.stat[q.n], steps=stepsFor(q), tags=[];
+  const first=q.a.charAt(0), words=q.a.split(" ").length;
+  const letter = `首字母 <span lang="en">${esc(first)}…</span>` + (words>1?`(共 ${words} 個字)`:"");
+  for(let i=0;i<Math.min(st.hints,steps.length);i++){
+    const s=steps[i];
+    if(s==="pos") tags.push("詞性:"+q.pos);
+    if(s==="letter") tags.push(letter);
+    if(s==="posletter") tags.push("詞性:"+q.pos+" · "+letter);
+    if(s==="glow") tags.push("答案在閃閃發光 ✨");
+  }
+  return tags;
+}
+function starsOf(gi){
+  const qs=groupQs(gi); const avg = sum(qs.map(q=>ptsOf(S.stat[q.n])))/qs.length;
+  return avg>=2.5?3:avg>=1.8?2:1;
+}
+function renderQuiz(){
+  const gi=S.gi, G=aniOf(S.groups[gi].animal), qs=groupQs(gi), grp=S.grp, C=CATS[S.cat];
+  const sentHtml = q=>{
+    const st=S.stat[q.n]; const parts=esc(q.s).split("___");
+    const so = grp.opts.find(o=>o.id===grp.solved[q.n]);
+    const blank = st.solved
+      ? `<button class="blank done" lang="en" disabled><mark class="hl">${esc(so.t)}</mark></button>`
+      : `<button class="blank ${S.selQ===q.n?"sel":""} ${S.shake&&S.shake.q===q.n?"shake":""}" data-act="blank" data-q="${q.n}" aria-label="空格"></button>`;
+    return `<span lang="en">${parts[0]}</span>${blank}<span lang="en">${parts[1]||""}</span>`;
+  };
+  const glowAns = new Set();
+  qs.forEach(q=>{ const st=S.stat[q.n]; if(!st.solved && st.hints>=3) glowAns.add(q.a); });
+  $app.innerHTML = `
+  ${topBar(`${C.icon} ${gi+1}/${S.groups.length}`)}
+  <div class="dots">${S.groups.map((g,i)=>`<span class="dot ${i<gi||(i===gi&&S.groupDone)?"on":""} ${i===gi?"now":""}"></span>`).join("")}</div>
+  <p class="sub" style="margin-bottom:8px">${C.name} · 先點下面的字卡,再點句子的空格</p>
+  ${qs.map((q,idx)=>{
+    const st=S.stat[q.n], tags=hintTags(q);
+    return `<div class="q ${st.solved?"ok":""}">
+      <div class="qrow">
+        <div class="num">${idx+1}</div>
+        <div class="sent">${sentHtml(q)}</div>
+        <div class="tools">
+          <button class="sp sm" data-act="sayQ" data-q="${q.n}" aria-label="朗讀題目">🔊</button>
+          ${st.solved?"":`<button class="sp sm gold" data-act="hint" data-q="${q.n}" aria-label="提示">💡</button>`}
+        </div>
+      </div>
+      ${zhVisible(q)?`<div class="zhl">${zhHtml(q,st.solved)}</div>`:""}
+      ${tags.length&&!st.solved?`<div class="tags">${tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>`:""}
+    </div>`;}).join("")}
+  <div class="tray"><div class="chips">
+    ${grp.opts.map(o=>`<button class="chip ${o.used?"used":""} ${S.selOpt===o.id?"sel":""} ${!o.used&&glowAns.has(o.t)?"glow":""} ${S.shake&&S.shake.o===o.id?"shake":""}" lang="en" data-act="chip" data-o="${o.id}">${esc(o.t)}</button>`).join("")}
+  </div></div>
+  ${S.toast?`<div class="toast" lang="en">${esc(S.toast)}</div>`:""}
+  ${S.groupDone?groupOverlay():""}${S.confirm?confirmOv():""}`;
+}
+function groupOverlay(){
+  const gi=S.gi, G=aniOf(S.groups[gi].animal), last=gi===S.groups.length-1, st=starsOf(gi);
+  return `<div class="ov"><div class="box">
+    <div class="an">${G.e}</div>
+    <h2 style="margin:.3rem 0">上車成功!<span lang="en"> ${G.n}</span></h2>
+    <div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div>
+    <p class="sub">本組用時 ${mmss(S.run.groupSec[gi])}</p>
+    <button class="big" data-act="next">${last?"看成績單 🏆":"下一組 ➜"}</button>
+  </div></div>`;
+}
+function attempt(){
+  const grp=S.grp, o=grp.opts.find(x=>x.id===S.selOpt), q=qOf(S.selQ);
+  if(!o||!q) return;
+  const st=S.stat[q.n];
+  const ok = o.t===q.a || (q.alt||[]).includes(o.t);
+  if(ok){
+    o.used=true; grp.solved[q.n]=o.id; st.solved=true;
+    S.selOpt=null; S.selQ=null; beep(true);
+    S.toast = CHEER[Math.floor(Math.random()*CHEER.length)];
+    setTimeout(()=>{ S.toast=""; if(S.screen==="quiz"&&!S.groupDone) renderQuiz(); },900);
+    speak(q.s.replace("___",o.t));
+    if(groupQs(S.gi).every(x=>S.stat[x.n].solved)){
+      S.groupDone=true; const an=aniOf(S.groups[S.gi].animal); unlock(an.id);
+      setTimeout(()=>speak("Great job! You got the "+an.n+"!"),2800);
+    }
+    renderQuiz();
+  }else{
+    st.wrong++; beep(false); S.shake={q:q.n,o:o.id}; S.selOpt=null; S.selQ=null;
+    renderQuiz();
+    setTimeout(()=>{ S.shake=null; },450);
+  }
+}
+
+/* ---------- 關卡二:句子重組 ---------- */
+function startReorder(){
+  const items = shuffle(QS).slice(0,REORDER_N).map(q=>({
+    q, chunks:shuffle(CHUNKS[q.n].map((t,i)=>({id:i,t}))), placed:[], solved:false, wrong:0, hints:0, shake:false
+  }));
+  S.run = {level:"reorder", sec:0, over:false}; S.ro = {items,i:0}; S.confirm=false; S.screen="reorder";
+  render(); speak(sentenceOf(items[0]));
+}
+const sentenceOf = it => CHUNKS[it.q.n].join(" ");
+function renderReorder(){
+  const R=S.ro, it=R.items[R.i], q=it.q, byId=id=>it.chunks.find(c=>c.id===id);
+  const rest = it.chunks.filter(c=>!it.placed.includes(c.id));
+  $app.innerHTML = `
+  ${topBar(`🔀 ${R.i+1}/${REORDER_N}`)}
+  <div class="bar"><i style="width:${R.i/REORDER_N*100}%"></i></div>
+  <div class="card">
+    <div style="display:flex;gap:8px;align-items:flex-start">
+      <div style="flex:1;font-size:1.15rem;line-height:1.6">${esc(q.zh)}</div>
+      <div class="tools">
+        <button class="sp sm" data-act="rsay" aria-label="朗讀句子">🔊</button>
+        ${it.solved?"":`<button class="sp sm gold" data-act="rhint" aria-label="提示">💡</button>`}
+      </div>
+    </div>
+  </div>
+  <div class="ans ${it.solved?"ok":""} ${it.shake?"shake":""}">
+    ${it.placed.length?it.placed.map(id=>`<button class="ck in" lang="en" data-act="unplace" data-c="${id}" ${it.solved?"disabled":""}>${esc(byId(id).t)}</button>`).join(""):`<div class="ph">點下面的語塊,排成一個句子</div>`}
+  </div>
+  ${it.solved?`<div class="fb" style="color:var(--green)">✅ <span lang="en">${esc(["Nice!","Great!","Well done!","Awesome!"][R.i%4])}</span></div>
+    <button class="big" data-act="rnext">${R.i>=REORDER_N-1?"完成 🏆":"下一題 ➜"}</button>`
+   :`<div class="pool">${rest.map(c=>`<button class="ck" lang="en" data-act="place" data-c="${c.id}">${esc(c.t)}</button>`).join("")}</div>
+     <p class="sub" style="margin-top:12px">點排好的語塊可以拿回來</p>`}
+  ${S.confirm?confirmOv():""}`;
+}
+function checkReorder(it){
+  if(it.placed.every((id,i)=>id===i)){ it.solved=true; beep(true); speak(sentenceOf(it)); }
+  else { it.wrong++; it.shake=true; beep(false); setTimeout(()=>{ it.shake=false; },500); }
+}
+
+/* ---------- 關卡一:聽音選字 ---------- */
+function listenPool(){
+  const m = new Map();
+  REVIEW.forEach(r=>{ if(m.has(r.en)) m.get(r.en).zh += "、"+r.zh; else m.set(r.en,{en:r.en,zh:r.zh}); });
+  return [...m.values()];
+}
+function shares2(a,b){
+  a=a.replace(/[、,(),]/g,""); for(let i=0;i<a.length-1;i++){ if(b.includes(a.substr(i,2))) return true; } return false;
+}
+function buildListenItem(w, type, pool){
+  let opts;
+  if(type==="zh"){
+    const ds = shuffle(pool.filter(x=>x.en!==w.en && !shares2(x.zh,w.zh) && !shares2(w.zh,x.zh))).slice(0,3);
+    opts = shuffle([{t:w.zh,ok:true},...ds.map(x=>({t:x.zh,ok:false}))]);
+  }else{
+    const sim = shuffle(pool.filter(x=>x.en!==w.en && x.en.slice(0,3)===w.en.slice(0,3))).slice(0,1);
+    const rest = shuffle(pool.filter(x=>x.en!==w.en && !sim.includes(x))).slice(0,3-sim.length);
+    opts = shuffle([{t:w.en,ok:true},...[...sim,...rest].map(x=>({t:x.en,ok:false}))]);
+  }
+  return {w, type, opts, elim:[], wrong:0, hints:0, solved:false, auto:false};
+}
+function startListen(){
+  const pool = listenPool();
+  const picks = shuffle(pool).slice(0,LISTEN_N);
+  const types = shuffle([...Array(LISTEN_N/2).fill("zh"),...Array(LISTEN_N/2).fill("en")]);
+  const items = picks.map((w,i)=>buildListenItem(w,types[i],pool));
+  S.run = {level:"listen", sec:0, over:false}; S.li = {items,i:0,timer:null}; S.confirm=false; S.screen="listen";
+  render(); speak(items[0].w.en,0.8);
+}
+function renderListen(){
+  const L=S.li, it=L.items[L.i];
+  $app.innerHTML = `
+  ${topBar(`🎧 ${L.i+1}/${LISTEN_N}`)}
+  <div class="bar"><i style="width:${L.i/LISTEN_N*100}%"></i></div>
+  <div class="card" style="text-align:center">
+    <p class="sub" style="margin-bottom:6px">${it.type==="zh"?"聽英文,選出中文意思":"聽英文,選出正確的字"}</p>
+    <div style="display:flex;gap:12px;justify-content:center;align-items:center">
+      <button class="sp bigsp" data-act="lsay" aria-label="播放">🔊</button>
+      <button class="sp" data-act="lslow" aria-label="慢速播放">🐢</button>
+      ${it.solved?"":`<button class="sp gold" data-act="lhint" aria-label="提示">💡</button>`}
+    </div>
+    ${it.hints&&!it.solved?`<div style="margin-top:8px"><span class="tag" ${it.type==="zh"?'lang="en"':""}>${it.type==="zh"?esc(it.w.en):esc(it.w.zh)}</span></div>`:""}
+  </div>
+  ${it.opts.map((o,i)=>{
+    const cls = it.elim.includes(i) ? "bad" : (it.solved&&o.ok ? "good" : "");
+    return `<button class="opt ${cls}" ${it.type==="en"?'lang="en"':""} data-act="lpick" data-i="${i}">${esc(o.t)}</button>`;
+  }).join("")}
+  ${it.solved?`<div class="fb"><span lang="en">${esc(it.w.en)}</span> = ${esc(it.w.zh)}</div>`:`<p class="sub">提示會扣 1 分</p>`}
+  ${S.confirm?confirmOv():""}`;
+}
+function listenNext(){
+  const L=S.li; clearTimeout(L.timer);
+  if(L.i>=LISTEN_N-1){ finishRun("listen",false); return; }
+  L.i++; renderListen(); speak(L.items[L.i].w.en,0.8);
+}
+
+/* ================= 交卷與成績 ================= */
+function summarize(level){
+  let items, done, total, weak, max;
+  if(level==="match"){
+    const qs = roundQs();
+    items = qs.map(q=>S.stat[q.n]); total=qs.length; max = total*3;
+    weak = qs.filter(q=>S.stat[q.n].wrong+S.stat[q.n].hints>0).sort((a,b)=>(S.stat[b.n].wrong+S.stat[b.n].hints)-(S.stat[a.n].wrong+S.stat[a.n].hints)).slice(0,3).map(q=>q.a);
+  }else if(level==="reorder"){
+    items = S.ro.items; total=items.length; max = LEVELS.reorder.max;
+    weak = items.filter(i=>i.wrong+i.hints>0).sort((a,b)=>(b.wrong+b.hints)-(a.wrong+a.hints)).slice(0,2).map(i=>sentenceOf(i));
+  }else{
+    items = S.li.items; total=items.length; max = LEVELS.listen.max;
+    weak = items.filter(i=>i.wrong+i.hints>0).sort((a,b)=>(b.wrong+b.hints)-(a.wrong+a.hints)).slice(0,3).map(i=>i.w.en);
+  }
+  done = items.filter(i=>i.solved).length;
+  const raw = sum(items.map(ptsOf));
+  return {level, raw, max, pct:Math.round(raw/max*100), done, total,
+    hints:sum(items.map(i=>i.hints)), wrongs:sum(items.map(i=>i.wrong)), weak};
+}
+function finishRun(level, early){
+  const key = level==="match" ? "match_"+S.cat : level;
+  const sm = summarize(level);
+  sm.key = key; sm.sec = Math.round(S.run.sec); sm.early = early && sm.done<sm.total; sm.stamp = stampOf(new Date());
+  sm.code = hash([S.player.cls,S.player.no,S.player.name,key,sm.raw,sm.sec,sm.stamp].join("|"));
+  if(level==="match") sm.groups = S.groups.map((g,i)=>{ const ok=groupQs(i).every(q=>S.stat[q.n].solved); return {e:aniOf(g.animal).e, stars:ok?starsOf(i):0, sec:Math.round(S.run.groupSec[i]), ok}; });
+  D.results[key] = sm;
+  if(level==="reorder" && sm.done===sm.total) unlock("plane");
+  if(level==="listen" && sm.done===sm.total) unlock("heli");
+  saveData();
+  S.run.over = true; S.confirm = false; if(S.li) clearTimeout(S.li.timer);
+  S.resultKey = key; S.screen = "result"; render(); window.scrollTo(0,0);
+}
+function renderResult(){
+  const p=S.player, key=S.resultKey, sm=D.results[key], isMatch=key.startsWith("match_");
+  S.resultText = `【${TITLE}】${titleOf(key)}\n${p.cls} ${p.no}號 ${p.name}\n成績 ${sm.pct} 分(${sm.raw}/${sm.max}) 用時 ${mmss(sm.sec)} 完成 ${sm.done}/${sm.total} 題\n${sm.stamp} 驗證碼 ${sm.code}`;
+  $app.innerHTML = `
+  <div class="sheet">
+    <h2 style="margin:0;text-align:center">${iconOf(key)} ${titleOf(key)}</h2>
+    <div class="score">${sm.pct}<span style="font-size:1.4rem"> 分</span></div>
+    ${sm.early?`<p class="sub" style="color:var(--red);font-weight:700">提早交卷:完成 ${sm.done} / ${sm.total} 題</p>`:""}
+    <div class="kv">
+      <b>班級座號</b><span>${esc(p.cls)} ${esc(p.no)} 號</span>
+      <b>姓名</b><span>${esc(p.name)}</span>
+      <b>原始得分</b><span>${sm.raw} / ${sm.max}</span>
+      <b>完成題數</b><span>${sm.done} / ${sm.total}</span>
+      <b>有效用時</b><span>${mmss(sm.sec)}</span>
+      <b>提示 / 答錯</b><span>${sm.hints} 次 / ${sm.wrongs} 次</span>
+      <b>完成時間</b><span>${sm.stamp}</span>
+    </div>
+    ${sm.groups?sm.groups.map((g,i)=>`<div class="gr"><span>${g.e} 第 ${i+1} 組</span><span>${g.ok?"⭐".repeat(g.stars):"未完成"} · ${mmss(g.sec)}</span></div>`).join(""):""}
+    ${sm.weak.length?`<p style="margin:10px 0 2px"><b>再練一下:</b> <span lang="en">${sm.weak.map(esc).join(" · ")}</span></p>`:`<p style="margin:10px 0 2px">全部都很穩!🎉</p>`}
+    <h2 style="margin:12px 0 0">🚉 我的交通圖鑑 ${D.codex.length}/${ANIMALS.length}</h2>
+    ${codexHtml()}
+    <div class="code">驗證碼 ${sm.code}</div>
+  </div>
+  <p class="sub">請截圖這一頁給老師</p>
+  <button class="big" data-act="copy">📋 複製成績文字</button>
+  <button class="big alt" data-act="again" data-v="${key}">🔁 再玩一次</button>
+  ${isMatch?`<button class="link" data-act="toCats">回配合題選單</button>`:""}
+  <button class="link" data-act="home">回首頁</button>`;
+}
+
+/* ---------- 成績單(各關總表)與圖鑑 ---------- */
+function renderCard(){
+  const p=S.player, R=D.results, d=new Date();
+  const code = hash(pkey()+resultKeys().map(k=>R[k]?R[k].code:"-").join("")+D.codex.join(","));
+  S.resultText = `【${TITLE} 成績單】${p.cls} ${p.no}號 ${p.name}\n` + resultKeys().map(k=>`${titleOf(k)}:${R[k]?R[k].pct+" 分 用時 "+mmss(R[k].sec)+" ("+R[k].stamp+")":"未挑戰"}`).join("\n") + `\n圖鑑 ${D.codex.length}/${ANIMALS.length} 驗證碼 ${code}`;
+  $app.innerHTML = `
+  <div class="sheet">
+    <h2 style="margin:0;text-align:center">📋 ${en("Mind the Gap")} 成績單</h2>
+    <div class="kv" style="margin-top:10px">
+      <b>班級座號</b><span>${esc(p.cls)} ${esc(p.no)} 號</span>
+      <b>姓名</b><span>${esc(p.name)}</span>
+      <b>列印時間</b><span>${stampOf(d)}</span>
+    </div>
+    ${resultKeys().map(k=>{ const r=R[k]; return `<div class="lrow">
+      <div><b>${iconOf(k)} ${titleOf(k)}</b><br><small style="color:var(--sub)">${r?`${r.raw}/${r.max} · 完成 ${r.done}/${r.total} · 用時 ${mmss(r.sec)}${r.early?" · 提早交卷":""}<br>${r.stamp}`:"尚未挑戰"}</small></div>
+      <div class="p">${r?r.pct+"<small style='font-size:1rem'> 分</small>":"—"}</div></div>`; }).join("")}
+    <h2 style="margin:12px 0 0">🚉 我的交通圖鑑 ${D.codex.length}/${ANIMALS.length}</h2>
+    ${codexHtml()}
+    <div class="code">驗證碼 ${code}</div>
+  </div>
+  <p class="sub">成績是每一關最近一次的結果。請截圖給老師。</p>
+  <button class="big" data-act="copy">📋 複製成績文字</button>
+  <button class="link" data-act="home">回首頁</button>`;
+}
+function renderCodex(){
+  $app.innerHTML = `
+  <h1>🚉 我的交通圖鑑</h1>
+  <p class="sub">已收集 ${D.codex.length} / ${ANIMALS.length} · 點圖示可以聽名字</p>
+  <div class="card">${codexHtml()}</div>
+  <button class="big" data-act="home">回首頁</button>`;
+}
+
+/* ================= 事件 ================= */
+function go(level){
+  readPlayer(); if(!checkPlayer()) return;
+  window.scrollTo(0,0);
+  if(level==="match"){ S.screen="cats"; render(); }
+  else if(level==="reorder") startReorder();
+  else startListen();
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest("[data-act]"); if(!b) return;
+  const act=b.dataset.act;
+  if(act==="go") go(b.dataset.v);
+  else if(act==="startMatch"){ startMatch(b.dataset.v); }
+  else if(act==="toCats"){ S.screen="cats"; render(); window.scrollTo(0,0); }
+  else if(act==="again"){
+    const k=b.dataset.v; window.scrollTo(0,0);
+    if(k.startsWith("match_")) startMatch(k.slice(6)); else if(k==="reorder") startReorder(); else startListen();
+  }
+  else if(act==="home"){ S.screen="home"; render(); window.scrollTo(0,0); }
+  else if(act==="toReview"){ readPlayer(); S.screen="review"; render(); }
+  else if(act==="toCard"){ readPlayer(); if(!checkPlayer()) return; S.screen="card"; render(); window.scrollTo(0,0); }
+  else if(act==="toCodex"){ readPlayer(); if(!checkPlayer()) return; S.screen="codex"; render(); window.scrollTo(0,0); }
+  else if(act==="tab"){ S.tab=b.dataset.v; renderReview(); }
+  else if(act==="sayWord"){ speak(b.dataset.v,0.8); }
+  else if(act==="sayEx"){ speak(b.dataset.v); }
+  /* --- 交卷 --- */
+  else if(act==="submit"){ S.confirm=true; render(); }
+  else if(act==="cancelSubmit"){ S.confirm=false; render(); }
+  else if(act==="doSubmit"){ finishRun(S.run.level,true); }
+  /* --- 配合題 --- */
+  else if(act==="chip"){
+    const id=+b.dataset.o; S.selOpt = (S.selOpt===id)?null:id;
+    const o=S.grp.opts.find(x=>x.id===id); if(S.selOpt!==null && o) speak(o.t,0.8);
+    if(S.selOpt!==null && S.selQ!==null) attempt(); else renderQuiz();
+  }
+  else if(act==="blank"){
+    const n=+b.dataset.q; S.selQ = (S.selQ===n)?null:n;
+    if(S.selOpt!==null && S.selQ!==null) attempt(); else renderQuiz();
+  }
+  else if(act==="sayQ"){ const q=qOf(+b.dataset.q); speak(q.s.replace("___"," blank ").replace(/\s+/g," ")); }
+  else if(act==="hint"){ const st=S.stat[+b.dataset.q]; if(st.hints<3){ st.hints++; renderQuiz(); } }
+  else if(act==="next"){
+    if(S.gi>=S.groups.length-1) finishRun("match",false);
+    else { enterGroup(S.gi+1); renderQuiz(); window.scrollTo(0,0); }
+  }
+  /* --- 句子重組 --- */
+  else if(act==="rsay"){ speak(sentenceOf(S.ro.items[S.ro.i])); }
+  else if(act==="place"){
+    const it=S.ro.items[S.ro.i], id=+b.dataset.c;
+    it.placed.push(id); speak(it.chunks.find(c=>c.id===id).t,0.85);
+    if(it.placed.length===it.chunks.length) checkReorder(it);
+    renderReorder();
+  }
+  else if(act==="unplace"){
+    const it=S.ro.items[S.ro.i]; if(it.solved) return;
+    it.placed = it.placed.filter(x=>x!==+b.dataset.c); renderReorder();
+  }
+  else if(act==="rhint"){
+    const it=S.ro.items[S.ro.i]; if(it.solved) return;
+    let k=0; while(k<it.placed.length && it.placed[k]===k) k++;
+    it.placed = it.placed.slice(0,k); it.placed.push(k); it.hints++;
+    speak(it.chunks.find(c=>c.id===k).t,0.85);
+    if(it.placed.length===it.chunks.length) checkReorder(it);
+    renderReorder();
+  }
+  else if(act==="rnext"){
+    if(S.ro.i>=REORDER_N-1) finishRun("reorder",false);
+    else { S.ro.i++; renderReorder(); speak(sentenceOf(S.ro.items[S.ro.i])); window.scrollTo(0,0); }
+  }
+  /* --- 聽音選字 --- */
+  else if(act==="lsay"){ speak(S.li.items[S.li.i].w.en,0.8); }
+  else if(act==="lslow"){ speak(S.li.items[S.li.i].w.en,0.5); }
+  else if(act==="lhint"){ const it=S.li.items[S.li.i]; if(!it.solved && !it.hints){ it.hints=1; renderListen(); } }
+  else if(act==="lpick"){
+    const L=S.li, it=L.items[L.i]; if(it.solved) return;
+    const i=+b.dataset.i; if(it.elim.includes(i)) return;
+    if(it.opts[i].ok){ it.solved=true; beep(true); speak(it.w.en,0.85); }
+    else{ it.wrong++; it.elim.push(i); beep(false); if(it.wrong>=3){ it.auto=true; it.solved=true; speak(it.w.en,0.85); } }
+    renderListen();
+    if(it.solved) L.timer = setTimeout(()=>{ if(S.screen==="listen" && !S.confirm) listenNext(); else if(S.screen==="listen") L.timer=setTimeout(()=>listenNext(),1500); },1500);
+  }
+  else if(act==="copy"){
+    try{ navigator.clipboard.writeText(S.resultText); b.textContent="✅ 已複製"; }catch(err){ b.textContent="請直接截圖"; }
+  }
+});
+$app.addEventListener("input", readPlayer);
+render();
+</script>
+</body>
+</html>
